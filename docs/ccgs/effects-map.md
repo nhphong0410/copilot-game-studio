@@ -1966,7 +1966,7 @@ framework:
 
 | Field | Purpose |
 |-------|---------|
-| `version` | The CCGS version that created the project (or was last updated to — see `UPGRADING.md`). |
+| `version` | The CCGS version that created the project or was last updated to. |
 | `last_upgraded` | ISO date of the most recent template update. |
 
 ---
@@ -1975,7 +1975,8 @@ framework:
 
 None. No skill or hook reads `framework.version` or `last_upgraded` — `/adopt`
 does not consult them and no hook checks their age. They record which template
-version the project came from; `UPGRADING.md` is the upgrade path.
+version the project came from; project configuration migration is covered by
+`docs/migration-guide-v1.1.md`.
 
 ---
 

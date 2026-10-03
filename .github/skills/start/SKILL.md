@@ -363,13 +363,10 @@ multi-year commercial project, or `full` for a weekend jam — apply the "mismat
 trigger in `docs/ccgs/settings-guidance.md § 4`: say so once, in one sentence,
 and offer `/settings` to change it. Do not re-ask.
 
-If Phase 1 found `origin` pointing at the template repo, add once, after the path:
-"Your clone's `origin` still points at the Game Studio Agent Framework repo, so a push
-or pull request would go there, not to your game. When you're ready:
-`git remote rename origin template` (the name `UPGRADING.md` uses to pull updates),
-then `git remote add origin <your repo URL>`. After the rename, `template` already
-exists, so skip `UPGRADING.md`'s own one-time `git remote add template` step —
-it would fail with `remote template already exists`." Suggest it; do not run it.
+If Phase 1 found `origin` pointing at the template repo, tell the user that pushes
+would go to the template rather than their game. Suggest renaming `origin` to
+`template`, then adding their own repository as the new `origin`. Do not run the
+remote commands for them.
 
 Then use `Copilot Chat prompt` to ask which step they'd like to take first. Never auto-run the next skill.
 

@@ -598,5 +598,5 @@ This principle has been fully embedded across the project:
 - **All 49 agent definitions** — Updated to enforce question-asking and approval
 - **All skills** — Updated to require approval before writing
 - **WORKFLOW-GUIDE.md** — Rewritten with collaborative examples
-- **README.md** — Clarifies collaborative (not autonomous) design
+- **.github/copilot-instructions.md** — Describes the collaborative workflow
 - **Copilot Chat prompts** — Use visible questions and concise options at decision points

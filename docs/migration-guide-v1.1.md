@@ -1,10 +1,7 @@
 # Migration Guide: v1.0 → v1.1 project.yaml
 
 This guide covers converting an **existing project's config files** to
-`project.yaml`. It is distinct from the template-diff instructions in
-[UPGRADING.md](../UPGRADING.md) — that file tells you which *skill and agent
-files* changed between releases and whether they're safe to overwrite. This
-guide covers your *project's own data*: the values you configured in
+`project.yaml`. It covers your *project's own data*: the values you configured in
 `production/stage.txt`, `production/review-mode.txt`, and
 `docs/ccgs/technical-preferences.md`.
 
@@ -130,6 +127,5 @@ remove or back up the other, then re-run `--dry-run`.
 3. Everything else in the framework works identically whether or not you've
    run `--finalize` — there's no rush.
 
-For the new settings that didn't exist in v1.0 (`modes.rigor` above all),
-see the [Configuration section of the README](../README.md#configuration)
-and the full spec in `docs/ccgs/effects-map.md`.
+For settings that didn't exist in v1.0 (`modes.rigor` above all), see
+`docs/ccgs/effects-map.md` and `docs/ccgs/config-resolution.md`.

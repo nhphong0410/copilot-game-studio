@@ -143,8 +143,7 @@ this starting state. (`team.size` is the one knob the flip does not move:
 > the six explicitly but never sets `rigor` keeps its explicit values and takes
 > the new `minimal` row for the rest -- so an unset `qa.level` that used to
 > resolve `standard` now resolves `minimal`.
-> Pin the old behaviour by setting `modes.rigor: standard` explicitly; see
-> UPGRADING.md.
+> Pin the old behaviour by setting `modes.rigor: standard` explicitly.
 
 `modes.workflow` is **fronted, not replaced**: it keeps
 `workflow_overrides.system_overrides`, which still beats the derived value.
