@@ -1,16 +1,16 @@
-# Claude Code Game Studios -- Complete Workflow Guide
+# Game Studio Agent Framework -- Complete Workflow Guide
 
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 49-agent system, 74 slash commands, and 12 automated hooks. It assumes you
-> have Claude Code installed and are working from the project root.
+> 49 custom agents and 74 workspace skills in VS Code Copilot Chat. It assumes
+> GitHub Copilot Chat is enabled and you are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
 > a formal gate (`/gate-check`) that must pass before you advance. At
 > `rigor: minimal` -- the default -- nothing requires a gate; see
 > [The Default Path](#the-default-path-rigor-minimal). The authoritative
-> phase sequence is defined in `.claude/docs/workflow-catalog.yaml` and read
+> phase sequence is defined in `docs/ccgs/workflow-catalog.yaml` and read
 > by `/help`.
 
 ---
@@ -39,10 +39,10 @@
 
 Before you start, make sure you have:
 
-- **Claude Code** installed and working
+- **VS Code** with GitHub Copilot Chat enabled
 - **Git** with Git Bash (Windows) or standard terminal (Mac/Linux)
-- **jq** (optional but recommended -- hooks fall back to `grep` if missing)
-- **Python 3** (required -- every skill and hook reads `project.yaml` through it; without it every setting silently falls back to its default)
+- **Python 3** (required by the explicit config resolver and data checks)
+- **Bash** for scripts under `tools/ccgs/` (on Windows, Git for Windows)
 
 ### Step 1: Clone and Open
 
@@ -69,21 +69,11 @@ This guided onboarding asks where you are and routes you to the right phase:
 - **Path D2** -- Existing project, GDDs/ADRs exist: runs `/project-stage-detect`
   then `/adopt` for brownfield migration
 
-### Step 3: Verify Hooks Are Working
+### Step 3: Verify Copilot Discovery
 
-Start a new Claude Code session. You should see output from the
-`session-start.sh` hook:
-
-```
-=== Claude Code Game Studios -- Session Context ===
-Branch: main
-Recent commits:
-  abc1234 Initial commit
-===================================
-```
-
-If you see this, hooks are working. If not, check `.claude/settings.json` to
-make sure the hook paths are correct for your OS.
+Open Copilot Chat. Confirm that the workspace agents appear in the agent picker
+and that typing `/` offers workspace skills such as `/start`. No startup hook
+runs; checks under `tools/ccgs/` must be invoked explicitly.
 
 ### Step 4: Ask for Help Anytime
 
@@ -268,7 +258,7 @@ Or with a specific engine:
 
 - Writes engine, language, specialists, naming conventions, and performance
   budgets to `project.yaml` (the source of truth) and mirrors them to
-  `.claude/docs/technical-preferences.md` (the human-readable legacy fallback)
+  `docs/ccgs/technical-preferences.md` (the human-readable legacy fallback)
 - Detects knowledge gaps (engine version newer than LLM training data) and
   advises cross-referencing `docs/engine-reference/`
 - Creates version-pinned reference docs in `docs/engine-reference/`
@@ -322,7 +312,7 @@ game has visual-asset stories; at `minimal` it is optional.
 - Recommended: a concept prototype whose REPORT.md says PROCEED
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-systems-design.md`, has the full
+file, `.github/skills/gate-check/references/gate-systems-design.md`, has the full
 checklist and what each tier drops.
 
 **Verdict:** PASS / CONCERNS / NOT ASSESSED / FAIL. PASS advances the stage.
@@ -485,7 +475,7 @@ If your game has story, lore, or dialogue, this is when you build it:
   and not NOT ASSESSED, which means the GDDs could not be compared
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-technical-setup.md`, has the full
+file, `.github/skills/gate-check/references/gate-technical-setup.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -632,7 +622,7 @@ there are systems to test.
   (`/ux-design accessibility`, `/ux-design patterns`)
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-pre-production.md`, has the full
+file, `.github/skills/gate-check/references/gate-pre-production.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -828,7 +818,7 @@ runs end to end.
   built but not yet played → NOT ASSESSED
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-production.md`, has the full
+file, `.github/skills/gate-check/references/gate-production.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1016,7 +1006,7 @@ recommendation.
 - No open S1 Critical bugs, and performance within budget
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-polish.md`, has the full
+file, `.github/skills/gate-check/references/gate-polish.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1199,7 +1189,7 @@ now; `/team-release` publishes them once the release is a GO.
   HIGH finding, and a `/localize qa` pass for every locale you ship
 
 This is the `full` list. `standard` and `minimal` drop items; the gate's own
-file, `.claude/skills/gate-check/references/gate-release.md`, has the full
+file, `.github/skills/gate-check/references/gate-release.md`, has the full
 checklist and what each tier drops.
 
 ---
@@ -1294,8 +1284,8 @@ Bypasses normal sprint processes with a full audit trail:
 **Post-mortem** after launch stabilizes:
 
 ```
-Ask Claude to create a post-mortem using the template at
-.claude/docs/templates/post-mortem.md
+Ask the Copilot agent to create a post-mortem using the template at
+docs/ccgs/templates/post-mortem.md
 ```
 
 ---
@@ -1332,7 +1322,7 @@ set wins: the flag, `project.local.yaml`, `project.yaml`, a legacy
 `production/review-mode.txt`, then the rigor default. A `review-mode.txt` left
 from an older version still overrides rigor — delete it if the mode surprises you.
 
-Full gate definitions and check pattern: `.claude/docs/director-gates.md`
+Full gate definitions and check pattern: `docs/ccgs/director-gates.md`
 
 ---
 
@@ -1353,13 +1343,12 @@ Every agent interaction follows this pattern:
 See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for the full protocol with
 examples.
 
-### The AskUserQuestion Tool
+### Structured Prompts in Copilot Chat
 
-Agents use the `AskUserQuestion` tool for structured option presentation.
-The pattern is Explain then Capture: full analysis in conversation text first,
-then a clean UI picker for the decision. Use it for design choices,
-architecture decisions, and strategic questions. Do not use it for open-ended
-discovery questions or simple yes/no confirmations.
+Agents present decisions directly in chat: explain the reasoning, list 2–4
+options with trade-offs, mark a recommendation when appropriate, and ask the
+user to choose, combine, or suggest another option. No structured-question tool
+or selectable UI is configured by this repository.
 
 ### Agent Coordination (3-Tier Hierarchy)
 
@@ -1397,24 +1386,20 @@ Tier 3 (Specialists):  gameplay-programmer, engine-programmer,
   conflicts go to `technical-director`. Scope conflicts go to `producer`.
 - No unilateral cross-domain changes.
 
-### Automated Hooks (Safety Net)
+### Explicit Checks
 
-The system has 12 hooks that run automatically:
+No lifecycle hooks are installed. Run checks when the workflow requires them,
+from the repository root:
 
-| Hook | Trigger | What It Does |
-|------|---------|-------------|
-| `session-start.sh` | Session start | Shows branch, recent commits, detects active.md for recovery |
-| `detect-gaps.sh` | Session start | Detects fresh projects (no engine, no concept) and suggests `/start` |
-| `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude) |
-| `post-compact.sh` | After compaction | Debug-log reminder only (its output does not reach Claude) |
-| `notify.sh` | Notification event | Shows Windows toast notification via PowerShell |
-| `validate-commit.sh` | Before commit | Checks for design doc references, valid JSON, no hardcoded values |
-| `validate-push.sh` | Before push | Warns on pushes to main, master or release/* |
-| `validate-assets.sh` | After a file write | Checks data-file JSON, and asset naming in Godot's `assets/` |
-| `validate-skill-change.sh` | Skill file written | Advises running `/skill-test` after `.claude/skills/` changes |
-| `log-agent.sh` | Agent start | Logs agent invocations for audit trail |
-| `log-agent-stop.sh` | Agent stop | Completes agent audit trail (start + stop) |
-| `session-stop.sh` | **Every response ends** | Session logging and the subagent spawn tally. Despite the name it fires once per response, not once per session. |
+```bash
+bash tools/ccgs/config-helper.sh resolve_config --keys workflow,automation
+bash tools/ccgs/artifact-check.sh
+bash tools/ccgs/story-status.sh
+bash tools/ccgs/adr-dep-graph.sh
+```
+
+These scripts report results but do not automatically block edits, commits, or
+pushes. Read and act on their output explicitly.
 
 ### Context Resilience
 
@@ -1427,9 +1412,8 @@ section to file immediately after approval. This means completed sections
 survive crashes and context compactions. Previous discussion about written
 sections can be safely compacted.
 
-**Automatic recovery:** The `session-start.sh` hook detects and previews
-`active.md` automatically, and runs again after every compaction, so the
-checkpoint comes back when the conversation is summarised.
+**Manual recovery:** When starting a new chat or returning after a break, read
+`production/session-state/active.md` and the files named in its checkpoint.
 
 **Sprint status tracking:** `production/sprint-status.yaml` is the
 machine-readable story tracker. Written by `/sprint-plan` (init) and
@@ -1839,9 +1823,8 @@ conflicts go to `producer`.
    it. The rules encode hard-won game development wisdom (data-driven values,
    delta time, accessibility, etc.).
 
-4. **Compact proactively.** At ~65-70% context usage, compact or `/clear`.
-   Your checkpoint in `active.md` survives it, and `session-start.sh` shows it
-   again afterwards. Do not wait until you are at the
+4. **Manage context proactively.** When starting a new Copilot chat, save and
+  read the checkpoint in `active.md`. Do not wait until you are at the
    limit.
 
 5. **Use the right tier of agent.** Do not ask `creative-director` to write a

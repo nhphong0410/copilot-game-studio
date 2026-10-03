@@ -9,19 +9,13 @@
 Thumbs.db
 Desktop.ini
 
-# === Claude Code Local ===
-.claude/settings.local.json
-CLAUDE.local.md
+# === Local Developer Configuration ===
 project.local.yaml
 production/session-logs/
 # Ephemeral per-session checkpoint. directory-structure.md documents this as
 # gitignored; the rule was missing, so active.md would have been committed.
 production/session-state/
 .scratch/
-# Per-agent working memory written at runtime — not release material
-.claude/agent-memory/
-
-
 # === Local sandboxes and scratch work ===
 examples/
 sandbox/

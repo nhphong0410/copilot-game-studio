@@ -56,7 +56,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   the build order is done. All three agree on the order: an `In Review` story
   is closed first, then an `In Progress` one continues, then the next `Ready`
   or `Not Started` story in the build order. The new
-  `.claude/scripts/story-status.sh` lists the stories in that order before
+  `tools/ccgs/story-status.sh` lists the stories in that order before
   `/help` and `/sprint-status` run, and only `Complete` and `Done` stories
   count as done. `/project-stage-detect` no longer asks a minimal project for a
   sprint plan, and `/retrospective` no longer counts a story closed without
@@ -75,7 +75,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   gdUnit4's own runner, with the flag that stops a script error from hanging the
   run at a `debug>` prompt. A run that finds no tests is NOT ASSESSED, not a
   pass. `/dev-story`'s parse check exited 0 on a parse error; it now loads each
-  changed script with `.claude/scripts/godot-parse-check.gd`, which also accepts
+  changed script with `tools/ccgs/godot-parse-check.gd`, which also accepts
   code that uses an autoload. `/smoke-check` imports the project before the
   tests: on a fresh clone, with no class cache, gdUnit4's runner did not load
   and the run exited 1 without a verdict.
@@ -264,7 +264,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
 - **Smaller fixes.** The status line counts a story whose status reads `Done.`
   or `Complete, verified` as done, as `/sprint-status` does. The skill-edit
   reminder no longer fires for skills outside the project, such as your own
-  `~/.claude/skills/`. `/help` finds an engine set only in
+  `~/.github/skills/`. `/help` finds an engine set only in
   `technical-preferences.md`. On Windows and macOS a Godot project with `src/`
   and `assets/` gets its code root found — Godot's `assets/` was read as Unity's
   `Assets/`. Session start shows `solo` as the review mode when there is no
@@ -299,7 +299,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   fixes a pinned agent overflowing a large-context session
   ([#67](https://github.com/Donchitos/Claude-Code-Game-Studios/issues/67)).
 - **Agent specs can be run, and they match the agents.** `/skill-test spec` and
-  `/skill-test category` looked only in `.claude/skills/`, so every agent spec
+  `/skill-test category` looked only in `.github/skills/`, so every agent spec
   in the testing framework was refused as not found; both now take an agent
   name. The specs stated models no agent declares (36 of 49 — the three
   directors and `lead-programmer` named the right tier, but as a full model
@@ -320,7 +320,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   COMPLETE", a word the skill has never used. Each spec is rewritten against
   its current skill or agent, and each case still tests a specific behavior.
   `/skill-test` now judges an agent by what it actually sees: its own file,
-  `CLAUDE.md` and the files it imports, the gate definition for a gate case, and
+  `.github/copilot-instructions.md` and the files it imports, the gate definition for a gate case, and
   any skills it preloads. A rule every agent receives, such as escalating a
   conflict to the shared parent, is no longer reported missing from each one.
 - **Directors answer each gate in its own words.** The four directors were told
@@ -357,7 +357,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
   project's figure when it gives one.
 - **`devops-engineer` follows trunk-based development.** It prescribed GitFlow —
   a long-lived `develop` branch with feature branches cut from it — while
-  CLAUDE.md sets trunk-based. It now describes the trunk flow `/team-release`
+  .github/copilot-instructions.md sets trunk-based. It now describes the trunk flow `/team-release`
   and `/hotfix` now use too: short-lived branches off `main`, releases tagged
   on `main`, a release branch only to stabilise one. `release-manager` and
   `/hotfix` merge fixes back to `main` rather than a "development branch", and
@@ -664,7 +664,7 @@ Godot, and the checks tell you what they found.** A fix release for bugs in
 - **`/skill-test` judges the same way in every mode.** Category mode ranked NOT
   ASSESSED differently from static and spec mode, and dropped a skill missing
   from the catalog from `category all`; unparseable frontmatter is now
-  NON-COMPLIANT, and agents are listed from `.claude/agents/`. The spec
+  NON-COMPLIANT, and agents are listed from `.github/agents/`. The spec
   templates use the headings the specs do.
 - **The skill-flow diagram shows each step in its phase.** Release preparation
   (`/security-audit`, `/localize qa`, `/release-checklist`, `/changelog`,
@@ -736,7 +736,7 @@ Code 2.1.281 to 2.1.284, on Windows, Linux (bash 5 and 3.2) and macOS. **If you 
 - **`/changelog` works in a repository with no commits yet.**
 
 Checked on Claude Code 2.1.277 and 2.1.281, in every permission mode, from the
-project root and from subdirectories. See `.claude/docs/config-resolution.md`
+project root and from subdirectories. See `docs/ccgs/config-resolution.md`
 for the form every skill's config line must take, if you write your own.
 
 ---
@@ -755,7 +755,7 @@ studio production no longer have to carry the same overhead.
   config runs in an auto-accept mode, that used to switch the whole
   collaboration protocol off silently and agents would write files you never
   approved. Override it in `.claude/settings.local.json` if you really want to,
-  but read `.claude/docs/setup-requirements.md` first.
+  but read `docs/ccgs/setup-requirements.md` first.
 
 - **`project.yaml` — one place for your project's configuration.** Engine,
   naming conventions, specialists and process settings all live here. It
@@ -803,7 +803,7 @@ studio production no longer have to carry the same overhead.
   `/gate-check`, `/hotfix` and `/day-one-patch` — engine choice is a one-time
   irreversible decision, a gate verdict nobody reads defeats the gate, and the
   two release skills need explicit sign-off. See
-  `.claude/docs/automation-modes.md` for the full list and reasons.
+  `docs/ccgs/automation-modes.md` for the full list and reasons.
 - **`qa.level`** — how much test evidence is required before a story is done.
 - **`docs.density`** — how deeply written sections go.
 - **`team.size`** — which agents take part by default. Affects review depth
@@ -940,7 +940,7 @@ studio production no longer have to carry the same overhead.
 ### Deprecated
 
 - `production/stage.txt`, `production/review-mode.txt` and
-  `.claude/docs/technical-preferences.md` are superseded by `project.yaml`.
+  `docs/ccgs/technical-preferences.md` are superseded by `project.yaml`.
   **Nothing breaks if you keep them** — they're still read when `project.yaml`
   doesn't have a value. Run the migration script with `--finalize` when you're
   ready to retire the first two. The third is kept on purpose: it still holds

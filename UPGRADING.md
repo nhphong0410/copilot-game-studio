@@ -52,8 +52,8 @@ Git will flag conflicts only in files that both the template *and* you have
 changed. Resolve each one — your game content goes in, structural improvements
 come along for the ride. Then commit the merge.
 
-**Tip:** The files most likely to conflict are `CLAUDE.md`, `project.yaml`, and
-`.claude/docs/technical-preferences.md`, because you've filled them in with
+**Tip:** The files most likely to conflict are `.github/copilot-instructions.md`, `project.yaml`, and
+`docs/ccgs/technical-preferences.md`, because you've filled them in with
 your engine and project settings. Keep your content; accept the structural changes.
 
 **If git refuses with `fatal: refusing to merge unrelated histories`**, your
@@ -93,7 +93,7 @@ git diff --cached --stat -- .claude
 
 # Restore any file whose local edits you want to keep. This is one command per
 # file, deliberately: each is a decision between your version and the new one.
-git checkout HEAD -- .claude/docs/technical-preferences.md   # v1.0 config; v1.1 keeps config in project.yaml
+git checkout HEAD -- docs/ccgs/technical-preferences.md   # v1.0 config; v1.1 keeps config in project.yaml
 git checkout HEAD -- <any other file you customised>
 
 git status   # review what changed before committing
@@ -105,11 +105,11 @@ git status   # review what changed before committing
 > the old one wholesale. `git diff HEAD template/main -- <file>` shows what you
 > would be giving up.
 
-For `CLAUDE.md`, don't checkout — diff and merge by hand, keeping your
+For `.github/copilot-instructions.md`, don't checkout — diff and merge by hand, keeping your
 engine/project content:
 
 ```bash
-git diff HEAD template/main -- CLAUDE.md
+git diff HEAD template/main -- .github/copilot-instructions.md
 ```
 
 `project.yaml` depends on where you are coming from, and the two cases need
@@ -121,15 +121,15 @@ opposite actions:
   legacy files instead, which is what the converter is for:
 
   ```bash
-  bash .claude/scripts/migrate-v1-config.sh --dry-run   # preview
-  bash .claude/scripts/migrate-v1-config.sh             # writes project.yaml
+  bash tools/ccgs/migrate-v1-config.sh --dry-run   # preview
+  bash tools/ccgs/migrate-v1-config.sh             # writes project.yaml
   ```
 
   If you skip this, `detect-gaps.sh` will nudge you at the next session start —
   but do it here rather than discovering it later.
 
 - **Upgrading from v1.1 or later:** you already have a `project.yaml` holding
-  your settings. Treat it like `CLAUDE.md` — diff and merge by hand, never
+  your settings. Treat it like `.github/copilot-instructions.md` — diff and merge by hand, never
   checkout, or you will overwrite your own configuration:
 
   ```bash
@@ -162,7 +162,7 @@ Best when: you didn't use git to set up the template (just downloaded a zip).
 
 1. Download or clone the new version alongside your repo.
 2. Copy the files listed under **"Safe to overwrite"** directly — except any
-   file the list marks as yours, such as `.claude/docs/technical-preferences.md`.
+   file the list marks as yours, such as `docs/ccgs/technical-preferences.md`.
 3. For files under **"Merge carefully"**, open both versions side-by-side
    and manually merge the structural changes while keeping your content.
 
@@ -195,7 +195,7 @@ No setting changes meaning, and nothing is migrated automatically.
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/**                            ← nearly every skill changed, including
+.github/skills/**                            ← nearly every skill changed, including
                                                gate-check/references/gate-production.md
 .claude/hooks/*.sh                           ← validate-commit, validate-push,
                                                validate-assets, validate-skill-change,
@@ -203,16 +203,16 @@ No setting changes meaning, and nothing is migrated automatically.
                                                post-compact, log-agent, log-agent-stop,
                                                log-instructions, yaml-helper
 .claude/statusline.sh
-.claude/scripts/artifact-check.sh, project-coherence.sh, migrate-v1-config.sh,
+tools/ccgs/artifact-check.sh, project-coherence.sh, migrate-v1-config.sh,
                                                gdd-structure-check.sh, review-scope.sh
-.claude/scripts/review-receipts.sh           ← falls back to shasum, which every Mac has
-.claude/scripts/godot-parse-check.gd         ← new: /dev-story's Godot parse check
-.claude/scripts/story-status.sh              ← new: the story list /help and
+tools/ccgs/review-receipts.sh           ← falls back to shasum, which every Mac has
+tools/ccgs/godot-parse-check.gd         ← new: /dev-story's Godot parse check
+tools/ccgs/story-status.sh              ← new: the story list /help and
                                                /sprint-status route from
-.claude/agents/*.md                          ← nearly every agent changed (see Agents
+.github/agents/*.md                          ← nearly every agent changed (see Agents
                                                above); merge any you edited, and see
                                                Director agents' memory below
-.claude/docs/**                              ← EXCEPT technical-preferences.md, which
+docs/ccgs/**                              ← EXCEPT technical-preferences.md, which
                                                is yours and unchanged in 1.1.2.
                                                Includes templates/game-brief.md
                                                (new Reference game line)
@@ -273,9 +273,9 @@ on every file. The code-rule globs now name their file types (`*.cs`,
 `gameplay-code.md` and `engine-code.md` give Unity and Unreal examples, and
 `agent-memory.md` names every engine's code root.
 
-**`src/CLAUDE.md`** — if you have not edited it, overwrite it with the shipped
+**`src/.github/copilot-instructions.md`** — if you have not edited it, overwrite it with the shipped
 file. If you have, merge: its File Routing section now
-points to the `specialists` block of `project.yaml` instead of `CLAUDE.md`.
+points to the `specialists` block of `project.yaml` instead of `.github/copilot-instructions.md`.
 
 **`.gitignore`** — add `/reports/` and `/test-results/` (gdUnit4 and Unity test
 output), and `!addons/gdUnit4/bin/` on the line after `bin/`: without it the
@@ -395,8 +395,8 @@ for this release.
 | Category | Changes |
 |----------|---------|
 | **Skill fix (66 skills)** | The config line at the top of each skill is now one plain `bash` command, pre-approved in that skill's own `allowed-tools`. The 1.1.0 line aborted the skill outside auto mode |
-| **Helper** | `.claude/hooks/yaml-helper.sh` can be run directly as `bash yaml-helper.sh resolve_config …`, and finds the project root from its own location |
-| **Docs** | `.claude/docs/config-resolution.md` documents the required form and why |
+| **Helper** | `tools/ccgs/config-helper.sh` can be run directly as `bash yaml-helper.sh resolve_config …`, and finds the project root from its own location |
+| **Docs** | `docs/ccgs/config-resolution.md` documents the required form and why |
 
 No settings, config files or agents change. Your `project.yaml` and
 `project.local.yaml` are untouched apart from the version stamp.
@@ -407,10 +407,10 @@ No settings, config files or agents change. Your `project.yaml` and
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/*/SKILL.md                 ← all skills with a config line (66)
-.claude/hooks/yaml-helper.sh              ← direct-execution entry point
-.claude/docs/config-resolution.md         ← corrected "why this command" section
-.claude/docs/director-gates.md            ← example line updated
+.github/skills/*/SKILL.md                 ← all skills with a config line (66)
+tools/ccgs/config-helper.sh              ← direct-execution entry point
+docs/ccgs/config-resolution.md         ← corrected "why this command" section
+docs/ccgs/director-gates.md            ← example line updated
 ```
 
 ---
@@ -422,7 +422,7 @@ version and change two lines in it — the config line and the `allowed-tools`
 entry — to this form, with your skill's folder name in place of `<name>`:
 
 ```markdown
-allowed-tools: …, Bash(bash "*/.claude/skills/<name>/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: …, Bash(bash "*/.github/skills/<name>/../../hooks/yaml-helper.sh" resolve_config *)
 ```
 ```markdown
 !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys <same keys as before>`
@@ -453,7 +453,7 @@ this section covers what to do about it.
 
 See [CHANGELOG.md](CHANGELOG.md#110--2026-09-23) for the complete list. The
 short version: `project.yaml` replaces `production/stage.txt`,
-`production/review-mode.txt`, and `.claude/docs/technical-preferences.md` as
+`production/review-mode.txt`, and `docs/ccgs/technical-preferences.md` as
 the primary config store (all three still work as a fallback — nothing is
 force-deleted), a new `modes` block controls how much process the project
 carries (`modes.rigor: minimal | standard | full`), and a new `/settings`
@@ -500,7 +500,7 @@ there is no short file list here.
 
 ```
 .claude/          (the whole directory — new and changed files alike)
-                  EXCEPT .claude/docs/technical-preferences.md — see the note below.
+                  EXCEPT docs/ccgs/technical-preferences.md — see the note below.
                   The template ships a placeholder copy of that file; overwriting
                   yours silently discards your Forbidden Patterns and Allowed
                   Libraries, which have no project.yaml equivalent. Back it up
@@ -527,7 +527,7 @@ safe.
 
 > **Two things under `.claude/` are yours — check them before you copy.**
 >
-> - `.claude/docs/technical-preferences.md` still holds your Forbidden Patterns
+> - `docs/ccgs/technical-preferences.md` still holds your Forbidden Patterns
 >   and Allowed Libraries, which have no `project.yaml` equivalent. Keep your
 >   copy; see [Merge Carefully](#claudedocstechnical-preferencesmd) below.
 > - Anything else you customised — agent definitions and director gates are the
@@ -537,7 +537,7 @@ safe.
 >   changed there too.
 
 (`project.yaml` itself is not copied from the template — `/start` generates it
-for new projects, and `.claude/scripts/migrate-v1-config.sh` builds it from
+for new projects, and `tools/ccgs/migrate-v1-config.sh` builds it from
 your legacy config files for existing ones.)
 
 ### Files: Merge Carefully
@@ -546,17 +546,17 @@ your legacy config files for existing ones.)
 
 This file does not exist in v1.0. If you have an existing project with
 `production/stage.txt`, `production/review-mode.txt`, or a filled-in
-`.claude/docs/technical-preferences.md`, **do not hand-author
+`docs/ccgs/technical-preferences.md`, **do not hand-author
 `project.yaml`** — those files hold your project's actual configuration and
 migrating them by hand risks transcription errors the tooling is built to
 avoid. Follow the dedicated
 [migration guide](docs/migration-guide-v1.1.md) instead, which walks
-`.claude/scripts/migrate-v1-config.sh` end to end.
+`tools/ccgs/migrate-v1-config.sh` end to end.
 
 If you're starting fresh (no legacy files with real values), just run
 `/start` — it writes a complete `project.yaml` for you.
 
-#### `.claude/docs/technical-preferences.md`
+#### `docs/ccgs/technical-preferences.md`
 
 Stays in place. Most of its content (engine, naming, performance budgets,
 testing framework, specialists) has a `project.yaml` equivalent now and is
@@ -568,7 +568,7 @@ home permanently; `--finalize` migration never deletes it.
 
 1. If you have an existing project (not starting fresh), read
    [docs/migration-guide-v1.1.md](docs/migration-guide-v1.1.md) and run
-   `.claude/scripts/migrate-v1-config.sh --dry-run` to see what migration
+   `tools/ccgs/migrate-v1-config.sh --dry-run` to see what migration
    would do before committing to it.
 2. Run `/settings` to see your effective configuration once `project.yaml`
    exists — it shows you the value, source, and whether each setting is
@@ -607,19 +607,19 @@ home permanently; `--finalize` migration never deletes it.
 
 **New files to add:**
 ```
-.claude/skills/art-bible/SKILL.md
-.claude/skills/asset-spec/SKILL.md
-.claude/docs/director-gates.md
+.github/skills/art-bible/SKILL.md
+.github/skills/asset-spec/SKILL.md
+docs/ccgs/director-gates.md
 ```
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/brainstorm/SKILL.md
-.claude/skills/gate-check/SKILL.md
-.claude/skills/team-level/SKILL.md
-.claude/skills/team-narrative/SKILL.md
-.claude/skills/design-system/SKILL.md
-.claude/docs/workflow-catalog.yaml
+.github/skills/brainstorm/SKILL.md
+.github/skills/gate-check/SKILL.md
+.github/skills/team-level/SKILL.md
+.github/skills/team-narrative/SKILL.md
+.github/skills/design-system/SKILL.md
+docs/ccgs/workflow-catalog.yaml
 README.md
 UPGRADING.md
 ```
@@ -653,13 +653,13 @@ None — all changes are to infrastructure files with no user content.
 
 **New files to add:**
 ```
-.claude/skills/vertical-slice/SKILL.md
+.github/skills/vertical-slice/SKILL.md
 CONTRIBUTING.md
 SECURITY.md
 ```
 
 **Existing files to overwrite (no user content):**
-- All files under `.claude/skills/` modified in the commit range (skill audit + AskUserQuestion widgets + `--review` argument-hints)
+- All files under `.github/skills/` modified in the commit range (skill audit + AskUserQuestion widgets + `--review` argument-hints)
 - `.claude/hooks/log-agent.sh` (`agent_type` logging fix)
 - `README.md`, `docs/WORKFLOW-GUIDE.md`, `docs/skill-flow-diagrams.md`
 - `UPGRADING.md`
@@ -682,7 +682,7 @@ None — all changes are to infrastructure files with no user content.
 
 | Category | Changes |
 |----------|---------|
-| **New system** | Director gates — named review checkpoints shared across all workflow skills. Defined in `.claude/docs/director-gates.md` |
+| **New system** | Director gates — named review checkpoints shared across all workflow skills. Defined in `docs/ccgs/director-gates.md` |
 | **New feature** | Gate intensity modes: `full` (all director gates), `lean` (phase gates only), `solo` (no directors). Set globally via `production/review-mode.txt` during `/start`, or override per-run with `--review [mode]` on any gate-using skill |
 | **New agent** | `godot-csharp-specialist` — C# code quality in Godot 4 projects |
 | **Skill updates (13)** | All gate-using skills now parse `--review [full\|lean\|solo]` and include it in their argument-hint: `brainstorm`, `map-systems`, `design-system`, `architecture-decision`, `create-architecture`, `create-epics`, `create-stories`, `sprint-plan`, `milestone-review`, `playtest-report`, `prototype`, `story-done`, `gate-check` |
@@ -696,28 +696,28 @@ None — all changes are to infrastructure files with no user content.
 
 **New files to add:**
 ```
-.claude/agents/godot-csharp-specialist.md
-.claude/docs/director-gates.md
+.github/agents/godot-csharp-specialist.agent.md
+docs/ccgs/director-gates.md
 ```
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/brainstorm/SKILL.md
-.claude/skills/map-systems/SKILL.md
-.claude/skills/design-system/SKILL.md
-.claude/skills/architecture-decision/SKILL.md
-.claude/skills/create-architecture/SKILL.md
-.claude/skills/create-epics/SKILL.md
-.claude/skills/create-stories/SKILL.md
-.claude/skills/sprint-plan/SKILL.md
-.claude/skills/milestone-review/SKILL.md
-.claude/skills/playtest-report/SKILL.md
-.claude/skills/prototype/SKILL.md
-.claude/skills/story-done/SKILL.md
-.claude/skills/gate-check/SKILL.md
-.claude/skills/start/SKILL.md
-.claude/skills/quick-design/SKILL.md
-.claude/skills/setup-engine/SKILL.md
+.github/skills/brainstorm/SKILL.md
+.github/skills/map-systems/SKILL.md
+.github/skills/design-system/SKILL.md
+.github/skills/architecture-decision/SKILL.md
+.github/skills/create-architecture/SKILL.md
+.github/skills/create-epics/SKILL.md
+.github/skills/create-stories/SKILL.md
+.github/skills/sprint-plan/SKILL.md
+.github/skills/milestone-review/SKILL.md
+.github/skills/playtest-report/SKILL.md
+.github/skills/prototype/SKILL.md
+.github/skills/story-done/SKILL.md
+.github/skills/gate-check/SKILL.md
+.github/skills/start/SKILL.md
+.github/skills/quick-design/SKILL.md
+.github/skills/setup-engine/SKILL.md
 README.md
 docs/WORKFLOW-GUIDE.md
 UPGRADING.md
@@ -736,7 +736,7 @@ No files require manual merging in this release. All changes are to infrastructu
 #### Director Gates System
 
 All major workflow skills now reference named gate checkpoints defined in
-`.claude/docs/director-gates.md`. Gates are identified by domain prefix and name
+`docs/ccgs/director-gates.md`. Gates are identified by domain prefix and name
 (e.g., `CD-CONCEPT`, `TD-ARCHITECTURE`, `LP-CODE-REVIEW`). Each gate defines
 which director to spawn, what inputs to pass, what verdicts mean, and how
 lean/solo modes affect it.
@@ -767,7 +767,7 @@ individual run with `--review [mode]` on any gate-using skill:
 ### After Upgrading
 
 1. Run `/start` once to set your preferred review mode — or create `production/review-mode.txt` manually with `full`, `lean`, or `solo`.
-2. If you're mid-project, review `.claude/docs/director-gates.md` to understand which gates apply to your current phase.
+2. If you're mid-project, review `docs/ccgs/director-gates.md` to understand which gates apply to your current phase.
 3. Run `/skill-test static all` to verify all skills pass structural checks.
 
 ---
@@ -792,27 +792,27 @@ individual run with `--review [mode]` on any gate-using skill:
 
 **New files to add:**
 ```
-.claude/skills/consistency-check/SKILL.md
+.github/skills/consistency-check/SKILL.md
 ```
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/team-combat/SKILL.md      ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/team-narrative/SKILL.md   ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/team-ui/SKILL.md          ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/team-release/SKILL.md     ← no-arg guard, verdict keywords, NO-GO path
-.claude/skills/team-polish/SKILL.md      ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/team-audio/SKILL.md       ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/team-level/SKILL.md       ← no-arg guard, verdict keywords, adjacent area checks
-.claude/skills/team-live-ops/SKILL.md    ← no-arg guard, verdict keywords, ethics enforcement
-.claude/skills/team-qa/SKILL.md          ← no-arg guard, verdict keywords, gate improvements
-.claude/skills/map-systems/SKILL.md      ← verdict keywords
-.claude/skills/create-epics/SKILL.md     ← "May I write" protocol fix, verdict keywords
-.claude/skills/create-stories/SKILL.md   ← verdict keywords
-.claude/agents/game-designer.md          ← genre-agnostic language
-.claude/agents/systems-designer.md       ← genre-agnostic language
-.claude/agents/economy-designer.md       ← genre-agnostic language
-.claude/agents/live-ops-designer.md      ← genre-agnostic language
+.github/skills/team-combat/SKILL.md      ← no-arg guard, verdict keywords, gate improvements
+.github/skills/team-narrative/SKILL.md   ← no-arg guard, verdict keywords, gate improvements
+.github/skills/team-ui/SKILL.md          ← no-arg guard, verdict keywords, gate improvements
+.github/skills/team-release/SKILL.md     ← no-arg guard, verdict keywords, NO-GO path
+.github/skills/team-polish/SKILL.md      ← no-arg guard, verdict keywords, gate improvements
+.github/skills/team-audio/SKILL.md       ← no-arg guard, verdict keywords, gate improvements
+.github/skills/team-level/SKILL.md       ← no-arg guard, verdict keywords, adjacent area checks
+.github/skills/team-live-ops/SKILL.md    ← no-arg guard, verdict keywords, ethics enforcement
+.github/skills/team-qa/SKILL.md          ← no-arg guard, verdict keywords, gate improvements
+.github/skills/map-systems/SKILL.md      ← verdict keywords
+.github/skills/create-epics/SKILL.md     ← "May I write" protocol fix, verdict keywords
+.github/skills/create-stories/SKILL.md   ← verdict keywords
+.github/agents/game-designer.agent.md          ← genre-agnostic language
+.github/agents/systems-designer.agent.md       ← genre-agnostic language
+.github/agents/economy-designer.agent.md       ← genre-agnostic language
+.github/agents/live-ops-designer.agent.md      ← genre-agnostic language
 ```
 
 ---
@@ -854,7 +854,7 @@ No files require manual merging in this release. All changes are to infrastructu
 | **Agent updates** | 14 specialist agents — `memory: project` added |
 | **Agent updates** | `prototyper` — `isolation: worktree` (throwaway work in isolated git branch) |
 | **Model routing** | Haiku/Sonnet/Opus tier assignments documented in coordination rules; skills declare their tier in frontmatter |
-| **Directory CLAUDE.md** | Scaffolded `design/CLAUDE.md`, `src/CLAUDE.md`, `docs/CLAUDE.md` — path-scoped instructions for each directory |
+| **Directory .github/copilot-instructions.md** | Scaffolded `design/.github/copilot-instructions.md`, `src/.github/copilot-instructions.md`, `docs/.github/copilot-instructions.md` — path-scoped instructions for each directory |
 | **Pipeline integrity** | TR-ID stability, manifest versioning, ADR status gates, TR-ID reference not quote |
 | **GDD template** | `## Game Feel` section added (input responsiveness, animation targets, impact moments) |
 
@@ -864,61 +864,61 @@ No files require manual merging in this release. All changes are to infrastructu
 
 **New files to add:**
 ```
-.claude/skills/ux-design/SKILL.md
-.claude/skills/ux-review/SKILL.md
-.claude/skills/help/SKILL.md
-.claude/skills/quick-design/SKILL.md
-.claude/skills/review-all-gdds/SKILL.md
-.claude/skills/story-readiness/SKILL.md
-.claude/skills/story-done/SKILL.md
-.claude/skills/sprint-status/SKILL.md
-.claude/skills/adopt/SKILL.md
-.claude/skills/create-architecture/SKILL.md
-.claude/skills/create-control-manifest/SKILL.md
-.claude/skills/create-epics/SKILL.md
-.claude/skills/create-stories/SKILL.md
-.claude/skills/dev-story/SKILL.md
-.claude/skills/propagate-design-change/SKILL.md
-.claude/skills/content-audit/SKILL.md
-.claude/skills/architecture-review/SKILL.md
-.claude/skills/qa-plan/SKILL.md
-.claude/skills/smoke-check/SKILL.md
-.claude/skills/soak-test/SKILL.md
-.claude/skills/regression-suite/SKILL.md
-.claude/skills/test-setup/SKILL.md
-.claude/skills/test-helpers/SKILL.md
-.claude/skills/test-evidence-review/SKILL.md
-.claude/skills/test-flakiness/SKILL.md
-.claude/skills/skill-test/SKILL.md
-.claude/skills/bug-triage/SKILL.md
-.claude/skills/team-live-ops/SKILL.md
-.claude/skills/team-qa/SKILL.md
+.github/skills/ux-design/SKILL.md
+.github/skills/ux-review/SKILL.md
+.github/skills/help/SKILL.md
+.github/skills/quick-design/SKILL.md
+.github/skills/review-all-gdds/SKILL.md
+.github/skills/story-readiness/SKILL.md
+.github/skills/story-done/SKILL.md
+.github/skills/sprint-status/SKILL.md
+.github/skills/adopt/SKILL.md
+.github/skills/create-architecture/SKILL.md
+.github/skills/create-control-manifest/SKILL.md
+.github/skills/create-epics/SKILL.md
+.github/skills/create-stories/SKILL.md
+.github/skills/dev-story/SKILL.md
+.github/skills/propagate-design-change/SKILL.md
+.github/skills/content-audit/SKILL.md
+.github/skills/architecture-review/SKILL.md
+.github/skills/qa-plan/SKILL.md
+.github/skills/smoke-check/SKILL.md
+.github/skills/soak-test/SKILL.md
+.github/skills/regression-suite/SKILL.md
+.github/skills/test-setup/SKILL.md
+.github/skills/test-helpers/SKILL.md
+.github/skills/test-evidence-review/SKILL.md
+.github/skills/test-flakiness/SKILL.md
+.github/skills/skill-test/SKILL.md
+.github/skills/bug-triage/SKILL.md
+.github/skills/team-live-ops/SKILL.md
+.github/skills/team-qa/SKILL.md
 .claude/hooks/log-agent-stop.sh
 .claude/hooks/notify.sh
 .claude/hooks/post-compact.sh
 .claude/hooks/validate-skill-change.sh
-.claude/docs/workflow-catalog.yaml
-.claude/docs/templates/ux-spec.md
-.claude/docs/templates/hud-design.md
-.claude/docs/templates/accessibility-requirements.md
-.claude/docs/templates/interaction-pattern-library.md
-.claude/docs/templates/player-journey.md
-.claude/docs/templates/difficulty-curve.md
-design/CLAUDE.md
-src/CLAUDE.md
-docs/CLAUDE.md
+docs/ccgs/workflow-catalog.yaml
+docs/ccgs/templates/ux-spec.md
+docs/ccgs/templates/hud-design.md
+docs/ccgs/templates/accessibility-requirements.md
+docs/ccgs/templates/interaction-pattern-library.md
+docs/ccgs/templates/player-journey.md
+docs/ccgs/templates/difficulty-curve.md
+design/.github/copilot-instructions.md
+src/.github/copilot-instructions.md
+docs/.github/copilot-instructions.md
 ```
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/gate-check/SKILL.md
-.claude/skills/sprint-plan/SKILL.md
-.claude/skills/sprint-status/SKILL.md
-.claude/skills/design-review/SKILL.md
-.claude/skills/team-ui/SKILL.md
-.claude/skills/story-readiness/SKILL.md
-.claude/skills/story-done/SKILL.md
-.claude/docs/templates/game-design-document.md    ← adds Game Feel section
+.github/skills/gate-check/SKILL.md
+.github/skills/sprint-plan/SKILL.md
+.github/skills/sprint-status/SKILL.md
+.github/skills/design-review/SKILL.md
+.github/skills/team-ui/SKILL.md
+.github/skills/story-readiness/SKILL.md
+.github/skills/story-done/SKILL.md
+docs/ccgs/templates/game-design-document.md    ← adds Game Feel section
 README.md
 docs/WORKFLOW-GUIDE.md
 UPGRADING.md
@@ -926,20 +926,20 @@ UPGRADING.md
 
 **Agent files to overwrite** (if you haven't written custom prompts into them):
 ```
-.claude/agents/prototyper.md         ← adds isolation: worktree
-.claude/agents/art-director.md       ← adds memory: project
-.claude/agents/audio-director.md     ← adds memory: project
-.claude/agents/economy-designer.md   ← adds memory: project
-.claude/agents/game-designer.md      ← adds memory: project
-.claude/agents/gameplay-programmer.md ← adds memory: project
-.claude/agents/lead-programmer.md    ← adds memory: project
-.claude/agents/level-designer.md     ← adds memory: project
-.claude/agents/narrative-director.md ← adds memory: project
-.claude/agents/systems-designer.md   ← adds memory: project
-.claude/agents/technical-artist.md   ← adds memory: project
-.claude/agents/ui-programmer.md      ← adds memory: project
-.claude/agents/ux-designer.md        ← adds memory: project
-.claude/agents/world-builder.md      ← adds memory: project
+.github/agents/prototyper.agent.md         ← adds isolation: worktree
+.github/agents/art-director.agent.md       ← adds memory: project
+.github/agents/audio-director.agent.md     ← adds memory: project
+.github/agents/economy-designer.agent.md   ← adds memory: project
+.github/agents/game-designer.agent.md      ← adds memory: project
+.github/agents/gameplay-programmer.agent.md ← adds memory: project
+.github/agents/lead-programmer.agent.md    ← adds memory: project
+.github/agents/level-designer.agent.md     ← adds memory: project
+.github/agents/narrative-director.agent.md ← adds memory: project
+.github/agents/systems-designer.agent.md   ← adds memory: project
+.github/agents/technical-artist.agent.md   ← adds memory: project
+.github/agents/ui-programmer.agent.md      ← adds memory: project
+.github/agents/ux-designer.agent.md        ← adds memory: project
+.github/agents/world-builder.agent.md      ← adds memory: project
 ```
 
 ---
@@ -953,7 +953,7 @@ Four new hooks are registered in this version. If you haven't customized `settin
 - `log-agent-stop.sh` — `SubagentStop` event (agent audit trail stop)
 - `notify.sh` — `Notification` event (Windows toast notification)
 - `post-compact.sh` — `PostCompact` event (session recovery reminder)
-- `validate-skill-change.sh` — `PostToolUse` event filtered to `.claude/skills/` writes
+- `validate-skill-change.sh` — `PostToolUse` event filtered to `.github/skills/` writes
 
 #### Customized agent files
 
@@ -1019,7 +1019,7 @@ Also new: **`/bug-triage`** re-evaluates all open bugs for priority, severity, a
 `/skill-test` is a meta-skill for validating the harness itself. Run it after editing any skill file. Three modes:
 - `lint` — validates YAML frontmatter and required fields
 - `spec [skill-name]` — runs behavioral spec tests against a specific skill
-- `catalog` — checks that all skills in `.claude/skills/` are indexed in the catalog
+- `catalog` — checks that all skills in `.github/skills/` are indexed in the catalog
 
 The new `validate-skill-change.sh` hook reminds you to run `/skill-test` automatically when a skill file is modified.
 
@@ -1030,11 +1030,11 @@ The new `validate-skill-change.sh` hook reminds you to run `/skill-test` automat
 
 #### Model Tier Routing
 
-Skills are now explicitly assigned to Haiku, Sonnet, or Opus tiers based on task complexity. Read-only status checks use Haiku; complex multi-document synthesis uses Opus; everything else defaults to Sonnet. Tier assignments are documented in `.claude/docs/coordination-rules.md`.
+Skills are now explicitly assigned to Haiku, Sonnet, or Opus tiers based on task complexity. Read-only status checks use Haiku; complex multi-document synthesis uses Opus; everything else defaults to Sonnet. Tier assignments are documented in `docs/ccgs/coordination-rules.md`.
 
-#### Directory CLAUDE.md Files
+#### Directory .github/copilot-instructions.md Files
 
-Three new directory-scoped CLAUDE.md files (`design/`, `src/`, `docs/`) provide path-specific instructions to agents working in those directories. These load automatically when Claude Code reads files in that directory.
+Three new directory-scoped .github/copilot-instructions.md files (`design/`, `src/`, `docs/`) provide path-specific instructions to agents working in those directories. These load automatically when Claude Code reads files in that directory.
 
 ---
 
@@ -1089,19 +1089,19 @@ The `/design-systems` skill was renamed to `/map-systems` for clarity
 
 **New files to add:**
 ```
-.claude/skills/design-system/SKILL.md
+.github/skills/design-system/SKILL.md
 .claude/statusline.sh
 ```
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/map-systems/SKILL.md      ← was design-systems/SKILL.md
-.claude/skills/gate-check/SKILL.md
-.claude/skills/brainstorm/SKILL.md
-.claude/skills/start/SKILL.md
-.claude/skills/design-review/SKILL.md
-.claude/skills/project-stage-detect/SKILL.md
-.claude/skills/setup-engine/SKILL.md
+.github/skills/map-systems/SKILL.md      ← was design-systems/SKILL.md
+.github/skills/gate-check/SKILL.md
+.github/skills/brainstorm/SKILL.md
+.github/skills/start/SKILL.md
+.github/skills/design-review/SKILL.md
+.github/skills/project-stage-detect/SKILL.md
+.github/skills/setup-engine/SKILL.md
 .claude/hooks/log-agent.sh
 .claude/hooks/validate-commit.sh
 README.md
@@ -1111,7 +1111,7 @@ UPGRADING.md
 
 **Delete (replaced by rename):**
 ```
-.claude/skills/design-systems/   ← entire directory; replaced by map-systems/
+.github/skills/design-systems/   ← entire directory; replaced by map-systems/
 ```
 
 ---
@@ -1165,7 +1165,7 @@ future sessions without requiring manual file edits.
 
 1. **Delete the old skill directory:**
    ```bash
-   rm -rf .claude/skills/design-systems/
+   rm -rf .github/skills/design-systems/
    ```
 
 2. **Test the status line** by starting a Claude Code session — you should see
@@ -1195,7 +1195,7 @@ future sessions without requiring manual file edits.
 | **Context management** | Major rewrite — file-backed state strategy added |
 | **Agent updates** | 14 design/creative agents — AskUserQuestion integration |
 | **Skill updates** | All 7 `team-*` skills + `brainstorm` — AskUserQuestion at phase transitions |
-| **CLAUDE.md** | Slimmed from ~159 to ~60 lines; 5 doc imports instead of 10 |
+| **.github/copilot-instructions.md** | Slimmed from ~159 to ~60 lines; 5 doc imports instead of 10 |
 | **Hook updates** | All 8 hooks — Windows compatibility fixes, new features |
 | **Docs removed** | `docs/IMPROVEMENTS-PROPOSAL.md`, `docs/MULTI-STAGE-DOCUMENT-WORKFLOW.md` |
 
@@ -1208,10 +1208,10 @@ versions directly with no risk to your project content.
 
 **New files to add:**
 ```
-.claude/skills/start/SKILL.md
-.claude/skills/map-systems/SKILL.md
-.claude/skills/design-system/SKILL.md
-.claude/docs/templates/systems-index.md
+.github/skills/start/SKILL.md
+.github/skills/map-systems/SKILL.md
+.github/skills/design-system/SKILL.md
+docs/ccgs/templates/systems-index.md
 .claude/hooks/detect-gaps.sh
 .claude/hooks/session-start.sh
 production/session-state/.gitkeep
@@ -1223,30 +1223,30 @@ docs/examples/README.md
 
 **Existing files to overwrite (no user content):**
 ```
-.claude/skills/brainstorm/SKILL.md
-.claude/skills/design-review/SKILL.md
-.claude/skills/gate-check/SKILL.md
-.claude/skills/project-stage-detect/SKILL.md
-.claude/skills/setup-engine/SKILL.md
-.claude/skills/team-audio/SKILL.md
-.claude/skills/team-combat/SKILL.md
-.claude/skills/team-level/SKILL.md
-.claude/skills/team-narrative/SKILL.md
-.claude/skills/team-polish/SKILL.md
-.claude/skills/team-release/SKILL.md
-.claude/skills/team-ui/SKILL.md
+.github/skills/brainstorm/SKILL.md
+.github/skills/design-review/SKILL.md
+.github/skills/gate-check/SKILL.md
+.github/skills/project-stage-detect/SKILL.md
+.github/skills/setup-engine/SKILL.md
+.github/skills/team-audio/SKILL.md
+.github/skills/team-combat/SKILL.md
+.github/skills/team-level/SKILL.md
+.github/skills/team-narrative/SKILL.md
+.github/skills/team-polish/SKILL.md
+.github/skills/team-release/SKILL.md
+.github/skills/team-ui/SKILL.md
 .claude/hooks/log-agent.sh
 .claude/hooks/pre-compact.sh
 .claude/hooks/session-stop.sh
 .claude/hooks/validate-assets.sh
 .claude/hooks/validate-commit.sh
 .claude/hooks/validate-push.sh
-.claude/rules/design-docs.md
-.claude/docs/hooks-reference.md
-.claude/docs/skills-reference.md
-.claude/docs/quick-start.md
-.claude/docs/directory-structure.md
-.claude/docs/context-management.md
+.github/instructions/design-docs.instructions.md
+docs/ccgs/hooks-reference.md
+docs/ccgs/skills-reference.md
+docs/ccgs/quick-start.md
+docs/ccgs/directory-structure.md
+docs/ccgs/context-management.md
 docs/COLLABORATIVE-DESIGN-PRINCIPLE.md
 docs/WORKFLOW-GUIDE.md
 README.md
@@ -1254,20 +1254,20 @@ README.md
 
 **Agent files to overwrite** (if you haven't written custom prompts into them):
 ```
-.claude/agents/art-director.md
-.claude/agents/audio-director.md
-.claude/agents/creative-director.md
-.claude/agents/economy-designer.md
-.claude/agents/game-designer.md
-.claude/agents/level-designer.md
-.claude/agents/live-ops-designer.md
-.claude/agents/narrative-director.md
-.claude/agents/producer.md
-.claude/agents/systems-designer.md
-.claude/agents/technical-director.md
-.claude/agents/ux-designer.md
-.claude/agents/world-builder.md
-.claude/agents/writer.md
+.github/agents/art-director.agent.md
+.github/agents/audio-director.agent.md
+.github/agents/creative-director.agent.md
+.github/agents/economy-designer.agent.md
+.github/agents/game-designer.agent.md
+.github/agents/level-designer.agent.md
+.github/agents/live-ops-designer.agent.md
+.github/agents/narrative-director.agent.md
+.github/agents/producer.agent.md
+.github/agents/systems-designer.agent.md
+.github/agents/technical-director.agent.md
+.github/agents/ux-designer.agent.md
+.github/agents/world-builder.agent.md
+.github/agents/writer.agent.md
 ```
 
 If you *have* customized agent prompts, see "Merge carefully" below.
@@ -1279,7 +1279,7 @@ If you *have* customized agent prompts, see "Merge carefully" below.
 These files contain both template structure and your project-specific content.
 Do **not** overwrite them — merge the changes manually.
 
-#### `CLAUDE.md`
+#### `.github/copilot-instructions.md`
 
 The template version was slimmed from ~159 lines to ~60 lines. The key
 structural change: 5 doc imports were removed because they're auto-loaded
@@ -1294,13 +1294,13 @@ rules-reference, review-workflow).
 - Slimmer imports list (drop the 5 redundant `@` imports if present)
 - Updated collaboration protocol wording
 
-#### `.claude/docs/technical-preferences.md`
+#### `docs/ccgs/technical-preferences.md`
 
 If you ran `/setup-engine`, this file has your engine config, naming
 conventions, and performance budgets. Keep all of it. The template version
 is just the empty placeholder.
 
-#### `.claude/docs/templates/game-concept.md`
+#### `docs/ccgs/templates/game-concept.md`
 
 Minor structural update — a `## Next Steps` section was added pointing to
 `/map-systems`. Add that section to your copy if you want the updated

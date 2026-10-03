@@ -6,7 +6,7 @@ Brief description of what this PR does.
 
 - [ ] New agent
 - [ ] New skill
-- [ ] New hook or rule
+- [ ] New Copilot instruction or script
 - [ ] Bug fix
 - [ ] Documentation improvement
 - [ ] Other:
@@ -19,9 +19,9 @@ Brief description of what this PR does.
 
 ## Checklist
 
-- [ ] I've tested this in a Claude Code session
+- [ ] I've tested this in VS Code Copilot Chat
 - [ ] New agents include the Collaboration Protocol section
-- [ ] New skills use the subdirectory format (`.claude/skills/<name>/SKILL.md`)
-- [ ] Reference docs are updated (agent-roster, skills-reference, hooks-reference, rules-reference)
-- [ ] Hooks use `grep -E` (POSIX) and fail gracefully without jq/python
+- [ ] New skills use the subdirectory format (`.github/skills/<name>/SKILL.md`)
+- [ ] Reference docs are updated (agent-roster, skills-reference, workflow and instruction docs)
+- [ ] Scripts use portable shell patterns and report unavailable checks clearly
 - [ ] No hardcoded paths or platform-specific assumptions

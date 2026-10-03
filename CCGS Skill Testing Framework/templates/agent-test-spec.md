@@ -13,9 +13,9 @@ delegates vs. handles directly. Include which gates it triggers (if any).]
 
 ## Static Assertions (Structural)
 
-- [ ] Agent file exists at `.claude/agents/[name].md`
-- [ ] Frontmatter has `name`, `description`, `model`, `tools` fields
-- [ ] Model tier is `[opus | sonnet | haiku | inherit]` — frontmatter `model:` reads exactly that alias (tiers: `.claude/docs/model-tiers.md`)
+- [ ] Agent file exists at `.github/agents/[name].md`
+- [ ] Frontmatter has `name`, `description`, and Copilot-compatible `tools` fields
+- [ ] Model is not pinned unless the spec documents an available Copilot model and the project requires that pin
 - [ ] Domain clearly stated
 - [ ] Escalation path documented
 - [ ] Does not make decisions outside its domain

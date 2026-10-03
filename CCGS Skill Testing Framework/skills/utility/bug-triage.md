@@ -25,7 +25,7 @@ written, `COMPLETE` with no report when there are no bug files to triage, and
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has valid Copilot skill frontmatter with a matching `name` and non-empty `description`
 - [ ] Has ≥2 phase headings
 - [ ] Contains verdict keywords: COMPLETE, BLOCKED
 - [ ] Contains "May I write" language before writing `production/qa/bug-triage-[date].md`

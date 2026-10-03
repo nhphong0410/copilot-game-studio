@@ -25,7 +25,7 @@ recommendation.
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has valid Copilot skill frontmatter with a matching `name` and non-empty `description`
 - [ ] Has ≥2 phase headings or numbered check sections
 - [ ] Contains burndown verdict keywords: On Track, At Risk, Behind
 - [ ] Does NOT require "May I write" language (read-only skill)
@@ -248,7 +248,7 @@ None. `/sprint-status` is a read-only reporting skill; no gates are invoked.
 - [ ] Presents the story status table before the Burndown verdict
 - [ ] Does not ask for approval
 - [ ] Ends with at most one recommended next step
-- [ ] Declares `model: haiku` (when a declared tier is used: `.claude/docs/model-tiers.md`)
+- [ ] Skill uses the active Copilot session model and omits provider-specific model pins.
 
 ---
 

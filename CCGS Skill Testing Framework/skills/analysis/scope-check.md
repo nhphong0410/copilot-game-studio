@@ -24,10 +24,10 @@ No files are written and no director gates are invoked.
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has valid Copilot skill frontmatter with a matching `name` and non-empty `description`
 - [ ] Has ≥2 phase headings
 - [ ] Contains verdict keywords: PASS, CONCERNS, NOT ASSESSED, FAIL
-- [ ] Does NOT require "May I write" language (the skill states it is read-only and `allowed-tools` has no Write/Edit)
+- [ ] States that it is read-only and does not write files
 - [ ] Has a next-step handoff (Phase 5: follow-up per verdict)
 
 ---
@@ -192,7 +192,7 @@ None. Scope check is a read-only advisory skill; no gates are invoked.
 - [ ] Emits NOT ASSESSED instead of a percentage when the baseline has no items or the current state cannot be read
 - [ ] Does not write any files
 - [ ] No director gates are invoked
-- [ ] Declares `model: haiku` (when a declared tier is used: `.claude/docs/model-tiers.md`)
+- [ ] Skill uses the active Copilot session model and omits provider-specific model pins.
 
 ---
 

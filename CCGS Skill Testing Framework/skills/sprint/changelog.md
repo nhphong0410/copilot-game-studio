@@ -25,7 +25,7 @@ BLOCKED when there is no history or none of it is the game's.
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has valid Copilot skill frontmatter with a matching `name` and non-empty `description`
 - [ ] Has ≥2 phase headings
 - [ ] Contains verdict keywords: CHANGELOG WRITTEN, COMPLETE, BLOCKED
 - [ ] Contains "May I write" language (skill writes changelog)
@@ -238,7 +238,7 @@ None. Changelog generation is a fast compilation task; no gates are invoked.
 - [ ] Always asks "May I write" before writing the changelog
 - [ ] No director gates are invoked
 - [ ] Verdict is CHANGELOG WRITTEN after a write, COMPLETE when the write is declined, and BLOCKED when there is no history or no Game commit
-- [ ] Declares `model: sonnet` — it writes player-facing copy
+- [ ] Skill uses the active Copilot session model and omits provider-specific model pins.
 
 ---
 

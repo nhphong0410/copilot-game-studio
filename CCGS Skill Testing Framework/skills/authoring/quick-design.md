@@ -5,7 +5,7 @@
 `/quick-design [brief description of the change]` produces a lightweight Quick
 Design Spec for a change too small for a full GDD. It first classifies the
 change as **Tuning**, **Tweak**, **Addition** or **New Small System** and
-confirms the classification with an `AskUserQuestion` whose option `[F]`
+confirms the classification with an `Copilot Chat prompt` whose option `[F]`
 redirects to `/design-system`. A change that introduces a system with
 significant cross-system dependencies, needs more than about a week of work, or
 alters a system's core rules is redirected to `/design-system` instead (verdict
@@ -29,7 +29,7 @@ bypass `/design-review` and `/review-all-gdds` by design.
 
 Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 
-- [ ] Has required frontmatter fields: `name`, `description`, `argument-hint`, `user-invocable`, `allowed-tools`
+- [ ] Has valid Copilot skill frontmatter with a matching `name` and non-empty `description`
 - [ ] Has ≥2 phase headings
 - [ ] Contains verdict keywords: `COMPLETE`, `REDIRECTED`
 - [ ] Contains "May I write" collaborative protocol language (for the quick spec file, and separately for any GDD update)
@@ -42,7 +42,7 @@ Checked against the SKILL.md by `/skill-test spec` — no fixture needed.
 ## Director Gate Checks
 
 None. The skill resolves only `automation` and `workflow` (not `review_mode`),
-has no `Agent` tool in `allowed-tools`, and spawns no director or specialist
+does not delegate to another agent or spawn a director or specialist
 agent. The review mode setting has no effect on it.
 
 ---
@@ -68,7 +68,7 @@ agent. The review mode setting has no effect on it.
 7. It prints the handoff block (path, type, system, GDD update status) and "Verdict: **COMPLETE**"
 
 **Assertions:**
-- [ ] The classification is confirmed via `AskUserQuestion` before any context scan or drafting
+- [ ] The classification is confirmed via `Copilot Chat prompt` before any context scan or drafting
 - [ ] The prior dash-cooldown spec is named in the context report even though it does not conflict
 - [ ] The draft uses the Tweak/Addition format, and its Design Delta quotes the current GDD text
 - [ ] The full draft is shown before the write approval is asked

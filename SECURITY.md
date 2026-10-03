@@ -26,39 +26,39 @@ Include as much detail as possible:
 
 ## What Is In Scope
 
-CCGS is a **local development tool** — it installs shell hooks and coordinates
-AI agents that run directly on your machine. Security issues are primarily about
-contributed code that executes in users' environments without their awareness.
+CCGS is a **local development tool** — it provides Copilot skills, custom agents,
+and scripts that users invoke from their workspace. Security issues are
+primarily about contributed code that executes in users' environments without
+their awareness.
 
 ### High Severity
-- Hooks (`.claude/hooks/*.sh`) that execute malicious or undisclosed shell
-  commands on user machines
+- Scripts that execute malicious or undisclosed shell commands on user machines
 - Skills or agents that exfiltrate environment variables, API keys, or secrets
-- Prompt injection via skill or agent definitions that causes Claude to bypass
+- Prompt injection via skill or agent definitions that causes Copilot to bypass
   safety measures or take unauthorized destructive actions
 - Contributions that silently alter behavior in ways users cannot audit
 
 ### Medium Severity
 - Skills that make undisclosed outbound network requests
 - Agent definitions that escalate permissions or bypass user confirmation prompts
-- Hook patterns that behave differently across platforms to conceal behavior
+- Script patterns that behave differently across platforms to conceal behavior
 - Skills that write outside their documented scope without an explicit user
   approval step
 
 ### Out of Scope
-- The behavior of Claude or the Claude Code CLI itself
-  (report to [Anthropic](https://www.anthropic.com/security))
-- Bugs in the user's Claude Code installation or editor extension
+- The behavior of GitHub Copilot or Visual Studio Code itself (report through
+  the appropriate vendor security channel)
+- Bugs in the user's Copilot or VS Code installation
 - Theoretical vulnerabilities with no realistic attack path
 - Issues requiring physical access to the user's machine
 
 ## Security Guidelines for Contributors
 
-When contributing hooks, skills, or agents:
+When contributing scripts, skills, or agents:
 
-- **Hooks must be POSIX-compatible** — use `grep -E`, not `grep -P`; avoid
+- **Scripts must be POSIX-compatible** — use `grep -E`, not `grep -P`; avoid
   platform-specific syntax that behaves differently across operating systems
-- **No silent network calls** from hooks or skills unless explicitly documented
+- **No silent network calls** from scripts or skills unless explicitly documented
   and opt-in by the user
 - **No reading secrets or environment variables** beyond what is minimally
   required and clearly documented in the skill's header

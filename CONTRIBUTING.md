@@ -1,15 +1,15 @@
-# Contributing to Claude Code Game Studios
+# Contributing to Game Studio Agent Framework
 
-CCGS is a coordination framework for indie game development using Claude Code.
+CCGS is a Copilot-first coordination framework for indie game development.
 Contributions are welcome — bug fixes, new skills that fill a real gap, agent
-improvements, and hook fixes. PRs that don't fit the framework's direction will
+improvements, and reusable script fixes. PRs that don't fit the framework's direction will
 be closed without lengthy explanation.
 
 ## What Makes a Good PR
 
 - **Bug fixes** — something is broken, here's the fix
 - **New skills** that address a workflow gap not already covered
-- **Improvements** to existing agents, skills, or hooks
+- **Improvements** to existing agents, skills, or scripts
 - **Documentation corrections** — wrong info, broken references, outdated steps
 
 Feature requests submitted as PRs will be closed. Open an issue instead.
@@ -25,18 +25,18 @@ merged here — keep those in your own repo.
 These are the things that will get your PR rejected if you miss them.
 
 **Skill files**
-- Skills live in `.claude/skills/<name>/SKILL.md` — the subdirectory format is
-  required. Flat `.md` files are silently ignored by Claude Code.
-- SKILL.md must include YAML frontmatter: `name`, `description`,
-  `argument-hint`, `allowed-tools`, and `model`
-- Model tier: `haiku` for read-only status checks, `opus` for multi-document
-  synthesis and phase gates, `sonnet` for everything else
+- Skills live in `.github/skills/<name>/SKILL.md` — the subdirectory format is
+  required so Copilot can discover each skill.
+- `SKILL.md` requires a matching `name` and a useful `description` in YAML
+  frontmatter; use `argument-hint` when it improves invocation.
+- Do not pin a provider-specific model in a skill; the active Copilot session
+  selects the model.
 
-**Hooks**
+**Scripts**
+- Scripts under `tools/ccgs/` are invoked explicitly; do not claim automatic
+  enforcement or lifecycle execution
 - Use `grep -E` — never `grep -P` (Perl regex breaks on Windows Git Bash)
-- Include fallbacks for systems without `jq` or `python` installed
-- Hooks run on every session start — they must exit quickly and gracefully
-  (`exit 0`) when not applicable
+- Report clearly when required tools are unavailable
 
 **Agents**
 - New agents must include a **Collaboration Protocol** section that describes
@@ -45,8 +45,8 @@ These are the things that will get your PR rejected if you miss them.
   user delegation
 
 **Reference docs**
-- If your PR adds or changes a skill, agent, or hook, update the matching
-  reference doc (agent-roster, skills-reference, hooks-reference, or
+- If your PR adds or changes a skill, agent, or instruction, update the matching
+  reference doc (agent-roster, skills-reference, rules-reference, or
   rules-reference). PRs that add things without updating the index will be
   sent back.
 
@@ -61,10 +61,9 @@ or writing files unilaterally, it won't be merged.
 
 ## Testing Your Changes
 
-Run it in a Claude Code session and confirm it works end-to-end. For skills,
-invoke the skill and verify the output matches what the skill claims to do.
-For hooks, trigger the relevant event and confirm the hook fires correctly
-and exits cleanly.
+Run it in VS Code Copilot Chat and confirm it works end-to-end. For skills,
+invoke the skill and verify the output matches what it claims. Run relevant
+scripts explicitly and verify their output.
 
 Include a brief note in your PR description describing what you tested and
 what the output looked like.
@@ -75,7 +74,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 feat: add /retrospective skill for end-of-sprint reviews
-fix: correct grep -P usage in session-start hook
+fix: use portable matching in the config helper
 docs: update skills-reference with new /qa-plan entry
 ```
 
@@ -90,6 +89,6 @@ Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`
 
 ## Platform Compatibility
 
-CCGS must work on Windows (Git Bash), macOS, and Linux. If your hook or
-script uses anything platform-specific, it will be rejected. When in doubt,
+CCGS must work on Windows (Git Bash), macOS, and Linux. If your script uses
+anything platform-specific, document it and provide a fallback. When in doubt,
 test on Windows.

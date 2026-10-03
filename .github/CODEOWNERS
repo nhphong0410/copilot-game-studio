@@ -5,12 +5,12 @@
 # Default owner for everything
 *                           @Donchitos
 
-# Core configuration — owner review required
-CLAUDE.md                   @Donchitos
-.claude/                    @Donchitos
-settings.json               @Donchitos
+# Copilot workspace configuration — owner review required
+.github/copilot-instructions.md @Donchitos
+.github/instructions/          @Donchitos
+docs/ccgs/                      @Donchitos
+tools/ccgs/                     @Donchitos
 
 # Skills and agents — high-impact, review carefully
-.claude/skills/             @Donchitos
-.claude/agents/             @Donchitos
-.claude/hooks/              @Donchitos
+.github/skills/                 @Donchitos
+.github/agents/                 @Donchitos
