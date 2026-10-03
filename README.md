@@ -168,6 +168,18 @@ The games themselves are deliberately **not** shipped here: this is a template
 you clone to start your own project, and somebody else's game in your repo is
 clutter, not evidence.
 
+## VS Code Copilot
+
+The workspace includes Copilot Chat custom agents in `.github/agents/` and
+Copilot instructions in `.github/copilot-instructions.md`. In VS Code, open the
+agent picker to select a role; each role adapter reads its canonical definition
+from `.claude/agents/`. VS Code can also discover the existing skills under
+`.claude/skills/`.
+
+Claude Code hooks and prompt-time shell injections do not run automatically in
+Copilot. The workspace instructions explain these differences; run relevant
+checks explicitly when using Copilot. Claude Code workflows remain available.
+
 ## Getting Started
 
 ### Prerequisites
